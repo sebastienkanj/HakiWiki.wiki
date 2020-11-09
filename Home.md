@@ -8,6 +8,7 @@ En aquesta Wiki apareixen documentats els fluxos de comunicació entre la APP i 
 
 * Missatge APP -> API: 
 
+```json
 POST /register
 {
 "nom": "Pepe",
@@ -19,13 +20,15 @@ POST /register
 "password" : "1234admin", 
 "cump" : "YYYY-MM-DD"
 }
+```
 
 * Missatge API -> APP: 
 
+```json
 {
 ?¿?
 }
-
+```
 ### Iniciar sessió:
 
 * Missatge APP -> API: 
@@ -72,11 +75,14 @@ or
 Nomes amb el token ja podem autentificar o falta el nom d'usuari?
 :::
 
+
+```json
 GET /denuncies?token=192891u2
 
 * Missatge API -> APP: 
 
-{[{
+{"denuncies":[
+{
 "data_denuncia" : "YYYY-MM-DD", 
 "nom_denuncia" : "Berto Romero", 
 "id_denuncia" : "892nje"
@@ -85,7 +91,9 @@ GET /denuncies?token=192891u2
 "data_denuncia" : "YYYY-MM-DD", 
 "nom_denuncia" : "Juanjo Skatuia", 
 "id_denuncia" : "239un30"
-}]}
+}
+]}
+```
 
 :::
 Faltaria un endpoint on demanar tota la info de la denúncia, per poder veure en detall. 
@@ -94,11 +102,12 @@ Faltaria un endpoint on demanar tota la info de la denúncia, per poder veure en
 ### Obtenir dades de usuari: 
 
 * Missatge APP -> API: 
-
+```json
 GET /perfil?token=92u3b28
+```
 
 * Missatge API -> APP: 
-
+```json
 {
 "nom": "Pepe",
 "cognom" : "Rubianes", 
@@ -109,13 +118,14 @@ GET /perfil?token=92u3b28
 "password" : "1234admin", 
 "cump" : "YYYY-MM-DD"
 }
-
+```
 ### Modificar dades de usuari: 
 
 * Missatge APP -> API: 
 
+```json
 POST /perfil?$field=Sebas
-
+```
 * Missatge API -> APP: 
 
 ### Enviar informació denúncia: 
