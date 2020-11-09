@@ -8,14 +8,30 @@ En aquesta Wiki apareixen documentats els fluxos de comunicació entre la APP i 
 
 * Missatge APP -> API: 
 
+POST /register
+{
+"nom": "Pepe",
+"cognom" : "Rubianes", 
+"dni": "12874101I",
+"adreca" : "Carrer Simson 96, 3r 4a, 08039 Barcelona España", 
+"telf" :  "666 666 666", 
+"correu" : "correulluny@gmail.com", 
+"password" : "1234admin", 
+"cump" : "YYYY-MM-DD"
+}
+
 * Missatge API -> APP: 
+
+{
+?¿?
+}
 
 ### Iniciar sessió:
 
 * Missatge APP -> API: 
 
 ```json
-POST /registre
+POST /?¿?
 
 {
 "usuari": "exemple.usuari@dom.cat",
@@ -52,22 +68,60 @@ or
 
 * Missatge APP -> API: 
 
+:::
+Nomes amb el token ja podem autentificar o falta el nom d'usuari?
+:::
+
+GET /denuncies?token=192891u2
+
 * Missatge API -> APP: 
+
+{[{
+"data_denuncia" : "YYYY-MM-DD", 
+"nom_denuncia" : "Berto Romero", 
+"id_denuncia" : "892nje"
+}, 
+{
+"data_denuncia" : "YYYY-MM-DD", 
+"nom_denuncia" : "Juanjo Skatuia", 
+"id_denuncia" : "239un30"
+}]}
+
+:::
+Faltaria un endpoint on demanar tota la info de la denúncia, per poder veure en detall. 
+:::
 
 ### Obtenir dades de usuari: 
 
 * Missatge APP -> API: 
 
+GET /perfil?token=92u3b28
+
 * Missatge API -> APP: 
+
+{
+"nom": "Pepe",
+"cognom" : "Rubianes", 
+"dni": "12874101I",
+"adreca" : "Carrer Simson 96, 3r 4a, 08039 Barcelona España", 
+"telf" :  "666 666 666", 
+"correu" : "correulluny@gmail.com", 
+"password" : "1234admin", 
+"cump" : "YYYY-MM-DD"
+}
 
 ### Modificar dades de usuari: 
 
 * Missatge APP -> API: 
+
+POST /perfil?$field=Sebas
 
 * Missatge API -> APP: 
 
 ### Enviar informació denúncia: 
 
 * Missatge APP -> API: 
+
+
 
 * Missatge API -> APP: 
