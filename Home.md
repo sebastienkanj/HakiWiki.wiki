@@ -26,7 +26,14 @@ POST /register
 
 ```json
 {
-?¿?
+"status":"ok",
+"token":"872t8",
+"message":""
+}
+or when the Mail is already used
+{
+"status":"error", 
+"message":"mail"
 }
 ```
 ### Iniciar sessió:
@@ -34,7 +41,7 @@ POST /register
 * Missatge APP -> API: 
 
 ```json
-POST /?¿?
+POST /login
 
 {
 "usuari": "exemple.usuari@dom.cat",
