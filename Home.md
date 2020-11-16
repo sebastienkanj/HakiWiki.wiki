@@ -116,14 +116,16 @@ GET /perfil?token=92u3b28
 * Missatge API -> APP: 
 ```json
 {
-"nom": "Pepe",
-"cognom" : "Rubianes", 
-"dni": "12874101I",
-"adreca" : "Carrer Simson 96, 3r 4a, 08039 Barcelona España", 
-"telf" :  "666 666 666", 
-"correu" : "correulluny@gmail.com", 
-"password" : "1234admin", 
-"cump" : "YYYY-MM-DD"
+   "status":"ok",
+   "dades":{
+      "nom":"Pepe",
+      "cognom":"Rubianes",
+      "dni":"12874101I",
+      "adreca":"Carrer Simson 96, 3r 4a, 08039 Barcelona España",
+      "telf":"666 666 666",
+      "correu":"correulluny@gmail.com",
+      "cump":"YYYY-MM-DD"
+   }
 }
 ```
 ### Modificar dades de usuari: 
