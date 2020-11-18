@@ -27,7 +27,6 @@ POST /register
 ```json
 {
 "status":"ok",
-"token":"872t8",
 "message":""
 }
 or when the Mail is already used
@@ -71,23 +70,30 @@ or
 ### Finalitzar sessió: 
 
 * Missatge APP -> API: 
-
+```
+POST /logout header: Aut. token "gj2jbj2"
+```
 * Missatge API -> APP: 
-
+```
+{
+"status": "ok"
+}
+or if something goes wrong
+{
+"status":"error"
+}
+```
 ### Llistar denúncies: 
 
 * Missatge APP -> API: 
 
-:::
-Nomes amb el token ja podem autentificar o falta el nom d'usuari?
-:::
-
 
 ```json
-GET /denuncies?token=192891u2
+GET /denuncies Auth token qkbqdkj
+```
 
 * Missatge API -> APP: 
-
+```json
 {"denuncies":[
 {
 "data_denuncia" : "YYYY-MM-DD", 
@@ -99,12 +105,43 @@ GET /denuncies?token=192891u2
 "nom_denuncia" : "Juanjo Skatuia", 
 "id_denuncia" : "239un30"
 }
-]}
+],
+"status":"ok"
+}
+
+or if something goes wrong
+{
+"status":"error", 
+"message" :""
 ```
 
-:::
-Faltaria un endpoint on demanar tota la info de la denúncia, per poder veure en detall. 
-:::
+### Llistar una denúncia: 
+
+* Missatge APP -> API: 
+
+
+```json
+GET /denuncia?uuid="82792" Auth token qkbqdkj
+```
+
+* Missatge API -> APP: 
+```json
+{"denuncia":
+{
+"data_denuncia" : "YYYY-MM-DD", 
+"nom_denuncia" : "Berto Romero", 
+"id_denuncia" : "892nje", 
+"telefon_agressor":"54474", 
+"Nom_agressor":"Petter..."
+},
+"status":"ok"
+}
+
+or if something goes wrong
+{
+"status":"error", 
+"message" :""
+```
 
 ### Obtenir dades de usuari: 
 
@@ -133,9 +170,29 @@ GET /perfil?token=92u3b28
 * Missatge APP -> API: 
 
 ```json
-POST /perfil?$field=Sebas
+POST /perfil Auth token
+{
+"nom": "Pepe",
+"cognom" : "Rubianes", 
+"dni": "12874101I",
+"adreca" : "Carrer Simson 96, 3r 4a, 08039 Barcelona España", 
+"telf" :  "666 666 666", 
+"correu" : "correulluny@gmail.com",
+"cump" : "YYYY-MM-DD"
+}
+
 ```
+
+
 * Missatge API -> APP: 
+```
+{
+"status":"ok"
+or
+"status":"error", 
+"message":"mail"
+}
+```
 
 ### Enviar informació denúncia: 
 
