@@ -201,3 +201,17 @@ or
 
 
 * Missatge API -> APP: 
+
+
+## Flux despres de finalitzar una denúncia desde la APP: 
+
+1. Server rep dades de la denúncia (info + video)
+2. Guarda la info a la db i el video en hard disk
+3. Genera les captures de pantalla del video i les guarda en folder images/ en hard disk
+4. Generar PDF amb denuncia i forense
+5. Enviat pdf al correu
+
+Arbre de enmagatzematge: /storage/uuid-user/uuid-denuncies/: 
+- images/
+- video/
+- pdf/
