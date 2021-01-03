@@ -26,12 +26,12 @@ POST /register
 
 ```json
 {
-"status":"ok",
+"token":token,
 "message":""
 }
 or when the Mail is already used
 {
-"status":"error", 
+"token":"", 
 "message":"mail"
 }
 ```
